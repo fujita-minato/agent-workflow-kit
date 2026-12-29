@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>自媒体 Agent 工作流 · 模板预览</title>
+<style>
+  :root {
+    --paper: #f8f7f3;
+    --surface: #fff;
+    --ink: #192333;
+    --muted: #4c5868;
+    --line: #dce0e6;
+    --navy: #192b43;
+    --blue: #23478a;
+    --pale: #eaf0fb;
+    --gold: #f6ce75;
+    --radius: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  .page { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+  .masthead {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding-block: 19px; border-bottom: 1px solid var(--line);
+  }
+  .wordmark { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 750; }
+  .wordmark i { width: 16px; height: 16px; border: 2px solid var(--blue); border-radius: 4px; transform: rotate(-10deg); }
+  .masthead nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); }
+  .masthead a { text-underline-offset: 4px; text-decoration-color: var(--line); }
+  main { padding-bottom: 46px; }
+  .hero { display: grid; grid-template-columns: 1.18fr .82fr; gap: clamp(28px, 6vw, 76px); align-items: center; padding-block: 56px 52px; }
+  .eyebrow { margin: 0 0 10px; color: var(--blue); font-size: 13px; font-weight: 750; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { margin-bottom: 17px; max-width: 13em; font-size: clamp(35px, 5.6vw, 63px); line-height: 1.18; letter-spacing: -.052em; }
+  h2 { margin-bottom: 15px; font-size: clamp(23px, 3.3vw, 32px); letter-spacing: -.04em; line-height: 1.25; }
+  h3 { font-size: 15px; margin-bottom: 7px; }
+  .intro { max-width: 31em; font-size: 16px; color: var(--muted); margin-bottom: 19px; }
+  .formats { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
+  .formats li { background: var(--pale); color: var(--blue); font-size: 12px; font-weight: 650; border-radius: 100px; padding: 3px 11px; }
+  .brief { background: var(--navy); color: #fff; padding: 23px 24px; border-radius: var(--radius); box-shadow: 0 12px 24px #192b4312; }
+  .brief h2 { font-size: 15px; color: #b9cce9; margin-bottom: 10px; letter-spacing: 0; }
+  blockquote { margin: 0 0 17px; font-size: clamp(17px, 2vw, 21px); font-weight: 650; line-height: 1.55; }
+  .brief p { color: #d5e0ef; font-size: 13px; margin: 0; padding-top: 13px; border-top: 1px solid #50627a; }
+  section + section { margin-top: 33px; }
+  .flow {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 14px; margin: 0; padding: 0; list-style: none;
+  }
+  .flow li { position: relative; border-top: 1px solid #9aacca; padding: 12px 0 0; }
+  .flow li::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .flow strong { display: block; font-size: 15px; margin-bottom: 3px; }
+  .flow span { display: block; color: var(--muted); font-size: 13px; }
+  .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin: 22px 0 0; background: var(--pale); border-radius: var(--radius); padding: 16px 18px; }
+  .roles dt { font-weight: 750; font-size: 13px; color: #203c6b; }
+  .roles dd { margin: 3px 0 0; color: #3d4f6b; font-size: 13px; }
+  .demo { margin-top: 33px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .demo-header { display: flex; align-items: start; justify-content: space-between; gap: 15px; margin-bottom: 11px; }
+  .demo-header h2 { margin-bottom: 3px; }
+  .demo-header p { font-size: 14px; margin: 0; color: var(--muted); }
+  .status { color: #584009; background: #fff0cb; border-radius: 100px; padding: 3px 10px; white-space: nowrap; font-weight: 700; font-size: 12px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+  figure { min-width: 0; margin: 0; border: 1px solid #dfe4ec; border-radius: 12px; overflow: hidden; }
+  .frame { position: relative; min-height: 98px; display: grid; place-items: center; background: #edf2f8; }
+  .mechanism { display: block; position: relative; width: 102px; height: 70px; }
+  .mechanism b { position: absolute; display: block; }
+  .ledge { width: 76px; height: 7px; background: #344a66; top: 23px; left: 15px; border-radius: 3px; }
+  .arm { width: 66px; height: 8px; background: #3561a6; top: 42px; left: 19px; border-radius: 3px; transform-origin: 4px 4px; transform: rotate(var(--tilt)); }
+  .arm::after { content: ""; position: absolute; right: 14px; top: -12px; width: 9px; height: 13px; background: #af650e; border-radius: 3px 3px 0 0; }
+  .pivot { width: 10px; height: 10px; top: 41px; left: 18px; border-radius: 50%; background: #192b43; border: 2px solid #fff; }
+  .before { --tilt: 14deg; }
+  .contact { --tilt: 0deg; }
+  .after { --tilt: 11deg; }
+  .contact .arm::after { outline: 2px solid #d28629; outline-offset: 2px; }
+  figcaption { display: flex; gap: 6px; flex-direction: column; padding: 9px 11px 10px; font-size: 13px; line-height: 1.45; }
+  figcaption span { color: var(--muted); }
+  .decision { margin: 14px 0 0; padding: 11px 12px; background: #f7f8fb; border-left: 3px solid var(--blue); font-size: 13px; }
+  .decision strong { color: var(--blue); }
+  .kit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 20px; margin: 0; }
+  .kit-grid > div { border-top: 1px solid var(--line); padding-block: 8px 0; }
+  .kit-grid dt { font-size: 14px; font-weight: 750; }
+  .kit-grid dd { color: var(--muted); font-size: 13px; margin: 3px 0 0; }
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .setting-card { min-width: 0; padding: 15px 17px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+  .setting-card h3 { color: var(--blue); margin-bottom: 5px; }
+  .setting-card ul { margin: 0; padding-left: 1.25em; color: var(--muted); font-size: 13px; }
+  .setting-card li + li { margin-top: 5px; }
+  .settings-extra { border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+  .settings-extra + .settings-extra { margin-top: 8px; }
+  .settings-extra .instruction { margin-block: 9px 0; padding: 10px 12px; border-radius: 8px; background: var(--pale); color: var(--navy); font-weight: 500; font-size: 14px; }
+  .config-list { margin: 10px 0 2px; font-size: 13px; }
+  .config-list div { display: grid; grid-template-columns: minmax(110px, .7fr) minmax(0, 2fr); gap: 8px 15px; padding-block: 5px; }
+  .config-list dt { font-weight: 700; }
+  .config-list dd { margin: 0; color: var(--muted); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+  details { margin-top: 14px; }
+  summary { width: fit-content; color: var(--blue); font-weight: 700; font-size: 13px; cursor: pointer; }
+  details p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    .page { width: calc(100% - 32px); }
+    .hero { grid-template-columns: 1fr; padding-block: 32px 34px; gap: 22px; }
+    .intro { font-size: 15px; }
+    .brief { padding: 17px 18px; }
+    .flow { grid-template-columns: 1fr; gap: 0; margin-left: 4px; }
+    .flow li { border-top: 0; border-left: 1px solid #9aacca; padding: 0 0 12px 15px; }
+    .flow li::before { top: 8px; left: -4px; }
+    .flow li:last-child { padding-bottom: 0; }
+    .flow strong { margin-bottom: 0; }
+    .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 15px; }
+    .demo { padding: 14px; }
+    .demo-header { flex-wrap: wrap; gap: 6px; }
+    .shots { gap: 6px; }
+    figure { border-radius: 8px; }
+    .frame { min-height: 72px; }
+    .mechanism { scale: .66; }
+    figcaption { padding: 6px; font-size: 12px; }
+    .kit-grid, .settings-grid { grid-template-columns: 1fr; }
+    .config-list div { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (max-width: 400px) {
+    .masthead { gap: 8px; }
+    .masthead nav { gap: 9px; }
+    .wordmark { font-size: 12px; gap: 6px; }
+    .wordmark i { width: 13px; height: 13px; }
+    .mechanism { scale: .55; margin-inline: -10px; }
+  }
+  @media print {
+    :root, .brief { background: #fff; color: #172333; }
+    .brief { box-shadow: none; border: 1px solid var(--line); }
+    .brief h2, .brief p { color: var(--muted); }
+    .page { width: 100%; }
+    .masthead nav { display: none; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="wordmark"><i aria-hidden="true"></i>Agent Workflow Kit</div>
+    <nav aria-label="页面导航"><a href="#settings">Agent 设定</a><a href="#video">视频制作</a><a href="#example">单集示例</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">自媒体模板预览</p>
+        <h1 id="title">一集短视频，<br>怎样交给 Agent 做？</h1>
+        <p class="intro">给 Claude Code 或 Codex 一个选题和交付范围。制作负责人推进到指定阶段，独立审阅者看实际版本，你决定何时出样段、何时发布。</p>
+        <ul class="formats" aria-label="适用栏目"><li>科普解释</li><li>选购指南</li><li>原创短剧</li></ul>
+      </div>
+      <aside class="brief" aria-labelledby="brief-title">
+        <h2 id="brief-title">给制作 Agent 的原话</h2>
+        <blockquote>“做一集《折叠卡片架为什么会停在这个角度？》给第一次见到它的人。先交脚本和分镜，我看过再决定是否出样段。”</blockquote>
+        <p>Agent 交回本集版本、试阅意见和下一步。</p>
+      </aside>
+    </section>
+
+    <section id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">一集怎么往前走</h2>
+      <ol class="flow">
+        <li><strong>选题核实</strong><span>给出一手出处和适用条件。</span></li>
+        <li><strong>写稿与试阅</strong><span>审阅者用自己的话复述，指出看不懂的行。</span></li>
+        <li><strong>分镜与样段</strong><span>先看开场、动作和结果，最难一镜先小测。</span></li>
+        <li><strong>成片终审</strong><span>对同一版成片核内容、画面和声音。</span></li>
+        <li><strong>发布与交接</strong><span>你授权具体版本和平台后，才执行对应操作。</span></li>
+      </ol>
+      <dl class="roles">
+        <div><dt>制作负责人</dt><dd>接任务、推进制作、维护交接。每份产物只交给一名写作者。</dd></div>
+        <div><dt>研究 / 分镜角色</dt><dd>按需查证出处，或把脚本拆成可见的动作。可以由制作负责人兼任。</dd></div>
+        <div><dt>独立审阅者</dt><dd>打开指定版本，用行号或秒点说明理解和问题。</dd></div>
+        <div><dt>你</dt><dd>确认方向和关键画面，对预约或发布单独授权。</dd></div>
+      </dl>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">开工前需要设定什么</h2>
+      <div class="settings-grid">
+        <article class="setting-card">
+          <h3>模板已经设好</h3>
+          <ul>
+            <li><strong>Agent 角色</strong>　制作负责人统筹，研究和分镜按需分工，独立审阅者只评指定版本。</li>
+            <li><strong>项目规则</strong>　先读频道说明和当前交接。一个产物只有一个写作者，做到你指定的阶段就停。</li>
+            <li><strong>技能与检查</strong>　查原始来源、拆分镜、按受众试阅、看原速成片。审核记录绑定具体文件，改稿后重新核验。</li>
+            <li><strong>授权边界</strong>　预约、发布分别确认。授权要写明哪一集、哪版成片、哪个平台和什么操作。</li>
+          </ul>
+        </article>
+        <article class="setting-card">
+          <h3>你需要填</h3>
+          <ul>
+            <li><strong>频道定位</strong>　给谁看、用什么语言、每集帮观众解决什么问题、常做哪些题。</li>
+            <li><strong>内容规格</strong>　平台、画幅、时长范围、字幕和声音风格、能用哪些来源或素材。</li>
+            <li><strong>分工</strong>　谁主要写，谁独立看，谁拍板。制作和审阅可以用不同工具，也可以由人审阅。</li>
+            <li><strong>验收与工具</strong>　哪些环节需要你确认，用什么渲染和播放工具。真实账号按你自己的发布流程配置。</li>
+          </ul>
+        </article>
+      </div>
+      <details class="settings-extra">
+        <summary>看看制作 Agent 实际收到的指令</summary>
+        <p class="instruction">读项目规则、频道说明和当前交接。根据观众和本集承诺做选题核实，写稿后请独立审阅者试阅。分镜说清动作前、动作中和动作后，优先试最难看懂的一镜。只推进到本次要求的阶段，交回具体版本、证据和下一步。</p>
+        <p>这是制作角色设定的中文摘要。一开始通常只需要制作负责人和独立审阅者，研究和分镜可以按需分工。</p>
+      </details>
+      <details class="settings-extra">
+        <summary>设定放在哪些文件里</summary>
+        <dl class="config-list">
+          <div><dt>项目规则</dt><dd><code>AGENTS.md</code> 放通用规则。Claude Code 项目用 <code>CLAUDE.md</code> 引用它。</dd></div>
+          <div><dt>角色与技能</dt><dd>Claude Code 用 <code>.claude/agents/</code> 和 <code>.claude/skills/</code>。Codex 用 <code>.codex/agents/</code> 和 <code>.agents/skills/</code>。</dd></div>
+          <div><dt>频道设定</dt><dd>从示例复制为 <code>docs/CHANNEL.local.md</code>，填你自己的频道参数。</dd></div>
+          <div><dt>续做状态</dt><dd><code>docs/HANDOFF.local.md</code> 记录本集当前版本、结果、下一步和需要你决定的事项。</dd></div>
+          <div><dt>模型与工具</dt><dd>制作角色默认沿用运行环境的模型设置。渲染、素材访问和账号权限由使用者在本地配置。</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section id="video" aria-labelledby="video-title">
+      <h2 id="video-title">视频每一关交什么</h2>
+      <dl class="kit-grid">
+        <div><dt>分镜稿 · 先看开场</dt><dd>交封面、首帧、第一句口播和关键镜头。确认讲的是同一件事，关键文字和动作避开平台按钮。</dd></div>
+        <div><dt>样段 · 先试最难一镜</dt><dd>用手机原速看字幕、动作和声音能否同时跟上。读不过来就减字、拆镜，或多留一点时间看结果。</dd></div>
+        <div><dt>成片 · 重看实际导出</dt><dd>从头到尾检查配音、字幕同步、音量、画面和结尾。独立审阅者用秒点记录问题，改版后复看新文件。</dd></div>
+      </dl>
+      <p class="decision"><strong>发布包</strong>　成片版本、封面、文案、平台、预约时间和时区。按你授权的动作执行，再核对平台的预约状态或公开视频。</p>
+    </section>
+
+    <section id="example" class="demo" aria-labelledby="demo-title">
+      <header class="demo-header">
+        <div>
+          <h2 id="demo-title">折叠卡片架为什么会停住？</h2>
+          <p>虚构示例 · 脚本 v2 · 分镜 v1 · 局部动作示意</p>
+        </div>
+        <span class="status">待确认分镜</span>
+      </header>
+      <div class="shots">
+        <figure>
+          <div class="frame before" aria-hidden="true"><span class="mechanism"><b class="ledge"></b><b class="arm"></b><b class="pivot"></b></span></div>
+          <figcaption><strong>打开前</strong><span>凸点与支架内侧之间有空隙。</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame contact" aria-hidden="true"><span class="mechanism"><b class="ledge"></b><b class="arm"></b><b class="pivot"></b></span></div>
+          <figcaption><strong>碰到后</strong><span>两个面接触，支腿停住。</span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame after" aria-hidden="true"><span class="mechanism"><b class="ledge"></b><b class="arm"></b><b class="pivot"></b></span></div>
+          <figcaption><strong>折回时</strong><span>两个面分开，支腿仍能收起。</span></figcaption>
+        </figure>
+      </div>
+      <p class="decision"><strong>交接写法</strong>　试阅时发现“铰链锁住”容易误导，脚本 v2 改成“凸点碰到支架”。下一步请看分镜 v1，确认后先做接触和折回的样段。</p>
+    </section>
+
+    <section id="kit" aria-labelledby="kit-title">
+      <h2 id="kit-title">GitHub 里会放什么</h2>
+      <dl class="kit-grid">
+        <div><dt>Agent 角色和技能</dt><dd>Claude Code 与 Codex 的角色定义，以及研究、分镜、审阅的做法。</dd></div>
+        <div><dt>可复制的工作文件</dt><dd>频道说明、单集工作表、制作流程和当前交接。</dd></div>
+        <div><dt>虚构案例和版本检查</dt><dd>脚本、分镜、审阅记录和本地检查。脚本一改，旧审核会失效。</dd></div>
+      </dl>
+      <details>
+        <summary>真实账号和素材放在哪里？</summary>
+        <p>公开版使用虚构频道、虚构例子和通用作者名。真实账号、凭据、素材、审阅记录及历史留在自己的工作环境。</p>
+      </details>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/.agent-workflow-local/
+/docs/CHANNEL.local.md
+/docs/HANDOFF.local.md
+/episodes/
+/workspace/
+.env
+.env.*

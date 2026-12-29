@@ -1,0 +1,15 @@
+{
+  "kind": "text",
+  "artifact": {
+    "path": "script.md",
+    "sha256": "06980694ec3cdf423967cc18a8507fd9ee7cf277fcd52f5bc09462c6d5e6eb4e"
+  },
+  "reviews": {
+    "content": {
+      "verdict": "PASS",
+      "sha256": "06980694ec3cdf423967cc18a8507fd9ee7cf277fcd52f5bc09462c6d5e6eb4e",
+      "evidence": "content-review.md",
+      "evidence_sha256": "b47d184896967e28eb125dca177d820d807afa13e938fbe8f371d6b6d2858713"
+    }
+  }
+}
