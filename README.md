@@ -1,8 +1,26 @@
 # Agent Workflow Kit
 
-A project-local starter for teams that use Claude Code, Codex, or both. Use seven agent roles and seven skills to split project coordination from research, turn decisions into executable briefs, and give the owner the complete revision after review.
+A project-local starter for teams that use Claude Code, Codex, or both. Use eight agent roles and seven skills to split project coordination from research, turn decisions into executable briefs, and give the owner the complete revision after review.
 
-## Quick start
+## Short-form creator starter
+
+Set up a local workspace for explainers, buying guides or original micro-dramas. The starter includes a channel brief, an episode worksheet, a production playbook and a current handoff. Open the [fictional example](examples/short-form/README.md) for a reviewed script and storyboard.
+
+From the kit root, create a new project and install the roles and skills.
+
+```sh
+mkdir ../creator-demo &&
+  cp -R starters/short-form/. ../creator-demo/ &&
+  python3 scripts/install.py ../creator-demo --runtime both
+```
+
+For an existing project, merge the [starter files](starters/short-form/) with your own instructions. Use `claude` or `codex` to install for one runtime.
+
+Start the agent in your project and ask it to use `short-form-producer`. For a first run, request a brief and reviewable script for one topic. Give the agent your audience and source material, then specify which stage you want. The [project playbook](starters/short-form/docs/WORKFLOW.md) covers the steps from topic selection through a separately authorized release. Use the [video production checklist](starters/short-form/docs/VIDEO-PRODUCTION.md) to review the opening, sample, export and release package.
+
+A [Chinese single-file overview](docs/creator-workflow.zh-CN.html) shows the roles, project settings and a fictional episode. Download the HTML to open it offline.
+
+## General setup
 
 Requires Python 3.11 or newer. The tools use the standard library.
 
@@ -20,6 +38,7 @@ The installer writes project-local skills, role definitions and verification scr
 | Worker | Implement a scoped brief and report results with evidence. |
 | Reviewer | Inspect the exact candidate independently and return a verdict with specific evidence. |
 | Motion designer | Develop the storyboard, motion approach and sample for an approved script. |
+| Short-form producer | Take one creator episode through the requested research, writing, design or review stage. |
 | Workflow auditor | Compare completion claims and queue state with actual evidence. |
 
 The roles can run as separate agents or as explicit stages handled by a smaller team. Assign a single writer per artifact. Run independent review separately from implementation where possible.

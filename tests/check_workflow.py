@@ -26,7 +26,7 @@ class WorkflowTest(unittest.TestCase):
             claude = target / ".claude"
             codex = target / ".codex"
             role_names = {path.stem for path in (claude / "agents").glob("*.md")}
-            self.assertEqual(len(role_names), 7)
+            self.assertEqual(len(role_names), 8)
             self.assertEqual(role_names, {path.stem for path in (codex / "agents").glob("*.toml")})
             for path in (codex / "agents").glob("*.toml"):
                 parsed = tomllib.loads(path.read_text())
